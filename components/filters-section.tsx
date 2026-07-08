@@ -30,28 +30,28 @@ export default function FiltersSection({
 }) {
   return (
     <div className="bg-white rounded-lg shadow p-6 mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Filters & Search</h3>
+      <h3 className="text-lg font-semibold text-black mb-4">Filters & Search</h3>
       <div className="grid grid-cols-4 gap-4">
         {/* Search */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">
+          <label className="text-sm font-medium text-black block mb-2">
             Search
           </label>
           <Input
             placeholder="Job #, client name, or address..."
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full"
+            className="w-full text-black placeholder-gray-400"
           />
         </div>
 
         {/* Status Filter */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">
+          <label className="text-sm font-medium text-black block mb-2">
             Status
           </label>
           <Select value={status} onValueChange={onStatusChange}>
-            <SelectTrigger>
+            <SelectTrigger className="text-black">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -65,11 +65,11 @@ export default function FiltersSection({
 
         {/* Priority Filter */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">
+          <label className="text-sm font-medium text-black block mb-2">
             Priority
           </label>
           <Select value={priority} onValueChange={onPriorityChange}>
-            <SelectTrigger>
+            <SelectTrigger className="text-black">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -83,11 +83,11 @@ export default function FiltersSection({
 
         {/* Sort By */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">
+          <label className="text-sm font-medium text-black block mb-2">
             Sort By
           </label>
           <Select value={sortBy} onValueChange={onSortByChange}>
-            <SelectTrigger>
+            <SelectTrigger className="text-black">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -16,34 +16,34 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
 
   return (
     <div>
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-black mb-4">
         Showing {pageStart} to {pageEnd} of {count} jobs
       </p>
 
       {jobs.length === 0 ? (
         <div className="bg-white rounded-lg shadow p-12 text-center">
-          <p className="text-gray-500">No jobs found matching your filters.</p>
+          <p className="text-black">No jobs found matching your filters.</p>
         </div>
       ) : (
         <div className="bg-white rounded-lg shadow overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow className="bg-gray-50">
-                <TableHead className="font-semibold">Job #</TableHead>
-                <TableHead className="font-semibold">Client Name</TableHead>
-                <TableHead className="font-semibold">Address</TableHead>
-                <TableHead className="font-semibold">Status</TableHead>
-                <TableHead className="font-semibold">Priority</TableHead>
-                <TableHead className="font-semibold">Revenue</TableHead>
-                <TableHead className="font-semibold">Created</TableHead>
+                <TableHead className="font-semibold text-black">Job #</TableHead>
+                <TableHead className="font-semibold text-black">Client Name</TableHead>
+                <TableHead className="font-semibold text-black">Address</TableHead>
+                <TableHead className="font-semibold text-black">Status</TableHead>
+                <TableHead className="font-semibold text-black">Priority</TableHead>
+                <TableHead className="font-semibold text-black">Revenue</TableHead>
+                <TableHead className="font-semibold text-black">Created</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {jobs.map((job) => (
                 <TableRow key={job.id} className="hover:bg-gray-50">
-                  <TableCell className="font-medium">{job.jobNumber}</TableCell>
-                  <TableCell>{job.clientName}</TableCell>
-                  <TableCell className="text-gray-600">
+                  <TableCell className="font-medium text-black">{job.jobNumber}</TableCell>
+                  <TableCell className="text-black">{job.clientName}</TableCell>
+                  <TableCell className="text-black">
                     {job.address || '—'}
                   </TableCell>
                   <TableCell>
@@ -75,7 +75,7 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                   <TableCell className="font-medium">
                     ${parseFloat(job.revenue).toFixed(2)}
                   </TableCell>
-                  <TableCell className="text-gray-600 text-sm">
+                  <TableCell className="text-black text-sm">
                     {new Date(job.createdAt).toLocaleDateString()}
                   </TableCell>
                 </TableRow>

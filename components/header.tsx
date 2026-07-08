@@ -6,9 +6,11 @@ import { Download, Eye, Settings } from 'lucide-react'
 export default function Header({
   onToggleStats,
   showStats,
+  onNewJob,
 }: {
   onToggleStats: () => void
   showStats: boolean
+  onNewJob: () => void
 }) {
   return (
     <header className="bg-blue-600 px-8 py-4 shadow-md">
@@ -16,7 +18,8 @@ export default function Header({
         <h1 className="text-2xl font-bold text-white">APL Job Tracker Pro</h1>
         <div className="flex gap-4">
           <Button
-            className="bg-white text-blue-600 hover:bg-gray-100"
+            onClick={onNewJob}
+            className="bg-white text-black hover:bg-gray-100"
             size="sm"
           >
             + New Job
