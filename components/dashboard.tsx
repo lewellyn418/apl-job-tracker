@@ -159,12 +159,14 @@ export default function Dashboard({ initialJobs, initialStats }) {
             <JobsTable
               jobs={jobs.filter((j) => j.status !== 'Completed')}
               count={stats.totalJobs - stats.completedJobs || 0}
+              isMaintenance={false}
             />
           </>
         ) : (
           <JobsTable
             jobs={jobs.filter((j) => j.status === 'Completed')}
             count={stats.completedJobs || 0}
+            isMaintenance={true}
           />
         )}
         </div>

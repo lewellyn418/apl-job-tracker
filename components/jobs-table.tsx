@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { updateJobStatus } from '@/app/actions/jobs'
+import { Input } from '@/components/ui/input'
 import {
   Table,
   TableBody,
@@ -12,8 +13,18 @@ import {
 } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
 
-export default function JobsTable({ jobs, count }: { jobs: any[]; count: number }) {
+export default function JobsTable({ 
+  jobs, 
+  count,
+  isMaintenance = false 
+}: { 
+  jobs: any[]
+  count: number
+  isMaintenance?: boolean
+}) {
   const [loadingId, setLoadingId] = useState<number | null>(null)
+  const [editingMaintenanceDate, setEditingMaintenanceDate] = useState<number | null>(null)
+  const [maintenanceDateInput, setMaintenanceDateInput] = useState<string>('')
 
   const handleMarkComplete = async (jobId: number) => {
     setLoadingId(jobId)
@@ -21,6 +32,32 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
       await updateJobStatus(jobId, 'Completed')
     } catch (error) {
       console.error('Failed to mark job as complete:', error)
+    } finally {
+      setLoadingId(null)
+    }
+  }
+
+  const handleEditMaintenanceDate = (jobId: number, currentDate: string | null) => {
+    setEditingMaintenanceDate(jobId)
+    if (currentDate) {
+      const date = new Date(currentDate)
+      setMaintenanceDateInput(date.toISOString().split('T')[0])
+    } else {
+      setMaintenanceDateInput('')
+    }
+  }
+
+  const handleSaveMaintenanceDate = async (jobId: number) => {
+    if (!maintenanceDateInput) return
+    
+    try {
+      setLoadingId(jobId)
+      const dateObj = new Date(maintenanceDateInput + 'T00:00:00Z')
+      await updateJobStatus(jobId, 'Completed', dateObj)
+      setEditingMaintenanceDate(null)
+      setMaintenanceDateInput('')
+    } catch (error) {
+      console.error('Failed to update maintenance date:', error)
     } finally {
       setLoadingId(null)
     }
@@ -51,8 +88,12 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                 <TableHead className="font-semibold text-black">Priority</TableHead>
                 <TableHead className="font-semibold text-black">Revenue</TableHead>
                 <TableHead className="font-semibold text-black">Created</TableHead>
-                <TableHead className="font-semibold text-black">Maintenance Date</TableHead>
-                <TableHead className="font-semibold text-black">Actions</TableHead>
+                {isMaintenance && (
+                  <TableHead className="font-semibold text-black">Maintenance Date</TableHead>
+                )}
+                {!isMaintenance && (
+                  <TableHead className="font-semibold text-black">Actions</TableHead>
+                )}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -103,23 +144,57 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                   <TableCell className="text-black text-sm">
                     {new Date(job.createdAt).toLocaleDateString()}
                   </TableCell>
-                  <TableCell className="text-black text-sm">
-                    {job.maintenanceDate
-                      ? new Date(job.maintenanceDate).toLocaleDateString()
-                      : '—'}
-                  </TableCell>
-                  <TableCell>
-                    {job.status !== 'Completed' && (
-                      <Button
-                        onClick={() => handleMarkComplete(job.id)}
-                        disabled={loadingId === job.id}
-                        size="sm"
-                        className="bg-green-600 hover:bg-green-700 text-white"
-                      >
-                        {loadingId === job.id ? 'Marking...' : 'Mark Complete'}
-                      </Button>
-                    )}
-                  </TableCell>
+                  {isMaintenance ? (
+                    <TableCell className="text-black text-sm">
+                      {editingMaintenanceDate === job.id ? (
+                        <div className="flex gap-2">
+                          <Input
+                            type="date"
+                            value={maintenanceDateInput}
+                            onChange={(e) => setMaintenanceDateInput(e.target.value)}
+                            className="text-black w-32"
+                          />
+                          <Button
+                            onClick={() => handleSaveMaintenanceDate(job.id)}
+                            disabled={loadingId === job.id}
+                            size="sm"
+                            className="bg-blue-600 hover:bg-blue-700 text-white"
+                          >
+                            Save
+                          </Button>
+                          <Button
+                            onClick={() => setEditingMaintenanceDate(null)}
+                            size="sm"
+                            className="bg-gray-400 hover:bg-gray-500 text-white"
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                      ) : (
+                        <div 
+                          onClick={() => handleEditMaintenanceDate(job.id, job.maintenanceDate)}
+                          className="cursor-pointer hover:underline"
+                        >
+                          {job.maintenanceDate
+                            ? new Date(job.maintenanceDate).toLocaleDateString()
+                            : 'Click to set date'}
+                        </div>
+                      )}
+                    </TableCell>
+                  ) : (
+                    <TableCell>
+                      {job.status !== 'Completed' && (
+                        <Button
+                          onClick={() => handleMarkComplete(job.id)}
+                          disabled={loadingId === job.id}
+                          size="sm"
+                          className="bg-green-600 hover:bg-green-700 text-white"
+                        >
+                          {loadingId === job.id ? 'Marking...' : 'Mark Complete'}
+                        </Button>
+                      )}
+                    </TableCell>
+                  )}
                 </TableRow>
               ))}
             </TableBody>

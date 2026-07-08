@@ -103,7 +103,11 @@ export async function deleteJob(id: number) {
   revalidatePath('/')
 }
 
-export async function updateJobStatus(id: number, newStatus: string) {
+export async function updateJobStatus(
+  id: number, 
+  newStatus: string, 
+  maintenanceDate?: Date
+) {
   const updateData: any = {
     status: newStatus,
     updatedAt: new Date(),
@@ -111,7 +115,7 @@ export async function updateJobStatus(id: number, newStatus: string) {
 
   // Set maintenance date when marking as completed
   if (newStatus === 'Completed') {
-    updateData.maintenanceDate = new Date()
+    updateData.maintenanceDate = maintenanceDate || new Date()
   }
 
   await db
