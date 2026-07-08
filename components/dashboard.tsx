@@ -19,6 +19,7 @@ export default function Dashboard({ initialJobs, initialStats }) {
   const [sortBy, setSortBy] = useState('Newest First')
   const [showStats, setShowStats] = useState(true)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [activeTab, setActiveTab] = useState<'active' | 'maintenance'>('active')
 
   useEffect(() => {
     const loadJobs = async () => {
@@ -60,18 +61,52 @@ export default function Dashboard({ initialJobs, initialStats }) {
       )}
 
       <div className="px-8 py-6">
-        <FiltersSection
-          search={search}
-          onSearchChange={setSearch}
-          status={status}
-          onStatusChange={setStatus}
-          priority={priority}
-          onPriorityChange={setPriority}
-          sortBy={sortBy}
-          onSortByChange={setSortBy}
-        />
+        <div className="flex gap-2 mb-6">
+          <Button
+            onClick={() => setActiveTab('active')}
+            className={`px-6 py-2 font-medium rounded-lg transition-colors ${
+              activeTab === 'active'
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-200 text-black hover:bg-gray-300'
+            }`}
+          >
+            Active Jobs
+          </Button>
+          <Button
+            onClick={() => setActiveTab('maintenance')}
+            className={`px-6 py-2 font-medium rounded-lg transition-colors ${
+              activeTab === 'maintenance'
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-200 text-black hover:bg-gray-300'
+            }`}
+          >
+            Maintenance
+          </Button>
+        </div>
 
-        <JobsTable jobs={jobs} count={stats.totalJobs || 0} />
+        {activeTab === 'active' ? (
+          <>
+            <FiltersSection
+              search={search}
+              onSearchChange={setSearch}
+              status={status}
+              onStatusChange={setStatus}
+              priority={priority}
+              onPriorityChange={setPriority}
+              sortBy={sortBy}
+              onSortByChange={setSortBy}
+            />
+            <JobsTable
+              jobs={jobs.filter((j) => j.status !== 'Completed')}
+              count={stats.totalJobs - stats.completedJobs || 0}
+            />
+          </>
+        ) : (
+          <JobsTable
+            jobs={jobs.filter((j) => j.status === 'Completed')}
+            count={stats.completedJobs || 0}
+          />
+        )}
       </div>
     </div>
   )

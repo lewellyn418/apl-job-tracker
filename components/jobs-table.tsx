@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+import { updateJobStatus } from '@/app/actions/jobs'
 import {
   Table,
   TableBody,
@@ -8,8 +10,21 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { Button } from '@/components/ui/button'
 
 export default function JobsTable({ jobs, count }: { jobs: any[]; count: number }) {
+  const [loadingId, setLoadingId] = useState<number | null>(null)
+
+  const handleMarkComplete = async (jobId: number) => {
+    setLoadingId(jobId)
+    try {
+      await updateJobStatus(jobId, 'Completed')
+    } catch (error) {
+      console.error('Failed to mark job as complete:', error)
+    } finally {
+      setLoadingId(null)
+    }
+  }
   const displayCount = jobs.length
   const pageStart = displayCount > 0 ? 1 : 0
   const pageEnd = displayCount
@@ -36,6 +51,7 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                 <TableHead className="font-semibold text-black">Priority</TableHead>
                 <TableHead className="font-semibold text-black">Revenue</TableHead>
                 <TableHead className="font-semibold text-black">Created</TableHead>
+                <TableHead className="font-semibold text-black">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -72,11 +88,23 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                       {job.priority}
                     </span>
                   </TableCell>
-                  <TableCell className="font-medium">
+                  <TableCell className="font-medium text-black">
                     ${parseFloat(job.revenue).toFixed(2)}
                   </TableCell>
                   <TableCell className="text-black text-sm">
                     {new Date(job.createdAt).toLocaleDateString()}
+                  </TableCell>
+                  <TableCell>
+                    {job.status !== 'Completed' && (
+                      <Button
+                        onClick={() => handleMarkComplete(job.id)}
+                        disabled={loadingId === job.id}
+                        size="sm"
+                        className="bg-green-600 hover:bg-green-700 text-white"
+                      >
+                        {loadingId === job.id ? 'Marking...' : 'Mark Complete'}
+                      </Button>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}

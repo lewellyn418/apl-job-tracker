@@ -97,6 +97,17 @@ export async function deleteJob(id: number) {
   revalidatePath('/')
 }
 
+export async function updateJobStatus(id: number, newStatus: string) {
+  await db
+    .update(jobs)
+    .set({
+      status: newStatus,
+      updatedAt: new Date(),
+    })
+    .where(eq(jobs.id, id))
+  revalidatePath('/')
+}
+
 export async function getJobStats() {
   const allJobs = await db.select().from(jobs)
 
