@@ -9,6 +9,7 @@ import ChartsSection from '@/components/charts-section'
 import FiltersSection from '@/components/filters-section'
 import JobsTable from '@/components/jobs-table'
 import NewJobModal from '@/components/new-job-modal'
+import html2pdf from 'html2pdf.js'
 
 export default function Dashboard({ initialJobs, initialStats }) {
   const [jobs, setJobs] = useState(initialJobs || [])
@@ -39,12 +40,28 @@ export default function Dashboard({ initialJobs, initialStats }) {
     setStats(newStats)
   }
 
+  const handleExportPDF = async () => {
+    const element = document.getElementById('export-content')
+    if (!element) return
+
+    const opt = {
+      margin: 10,
+      filename: 'APL_Job_Tracker_Export.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { orientation: 'landscape', unit: 'mm', format: 'a4' },
+    }
+
+    html2pdf().set(opt).from(element).save()
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header
         onToggleStats={() => setShowStats(!showStats)}
         showStats={showStats}
         onNewJob={() => setIsModalOpen(true)}
+        onExportPDF={handleExportPDF}
       />
 
       <NewJobModal
@@ -53,14 +70,15 @@ export default function Dashboard({ initialJobs, initialStats }) {
         onJobCreated={handleJobCreated}
       />
 
-      {showStats && (
-        <>
-          <StatsCards stats={stats} />
-          <ChartsSection stats={stats} />
-        </>
-      )}
+      <div id="export-content" className="bg-gray-50">
+        {showStats && (
+          <>
+            <StatsCards stats={stats} />
+            <ChartsSection stats={stats} />
+          </>
+        )}
 
-      <div className="px-8 py-6">
+        <div className="px-8 py-6">
         <div className="flex gap-2 mb-6">
           <Button
             onClick={() => setActiveTab('active')}
@@ -107,6 +125,7 @@ export default function Dashboard({ initialJobs, initialStats }) {
             count={stats.completedJobs || 0}
           />
         )}
+        </div>
       </div>
     </div>
   )

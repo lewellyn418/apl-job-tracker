@@ -46,7 +46,10 @@ export async function getJobs(
 export async function createJob(data: {
   jobNumber: string
   clientName: string
-  address?: string
+  street?: string
+  city?: string
+  state?: string
+  zip?: string
   status?: string
   priority?: string
   revenue?: number
@@ -56,7 +59,10 @@ export async function createJob(data: {
     .values({
       jobNumber: data.jobNumber,
       clientName: data.clientName,
-      address: data.address || null,
+      street: data.street || null,
+      city: data.city || null,
+      state: data.state || null,
+      zip: data.zip || null,
       status: data.status || 'In Progress',
       priority: data.priority || 'Medium',
       revenue: data.revenue ? data.revenue.toString() : '0',
@@ -98,12 +104,19 @@ export async function deleteJob(id: number) {
 }
 
 export async function updateJobStatus(id: number, newStatus: string) {
+  const updateData: any = {
+    status: newStatus,
+    updatedAt: new Date(),
+  }
+
+  // Set maintenance date when marking as completed
+  if (newStatus === 'Completed') {
+    updateData.maintenanceDate = new Date()
+  }
+
   await db
     .update(jobs)
-    .set({
-      status: newStatus,
-      updatedAt: new Date(),
-    })
+    .set(updateData)
     .where(eq(jobs.id, id))
   revalidatePath('/')
 }

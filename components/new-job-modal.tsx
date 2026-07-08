@@ -26,7 +26,10 @@ export default function NewJobModal({
   const [formData, setFormData] = useState({
     jobNumber: '',
     clientName: '',
-    address: '',
+    street: '',
+    city: '',
+    state: '',
+    zip: '',
     status: 'In Progress',
     priority: 'Medium',
     revenue: '',
@@ -41,7 +44,10 @@ export default function NewJobModal({
       await createJob({
         jobNumber: formData.jobNumber,
         clientName: formData.clientName,
-        address: formData.address,
+        street: formData.street,
+        city: formData.city,
+        state: formData.state,
+        zip: formData.zip,
         status: formData.status,
         priority: formData.priority,
         revenue: parseFloat(formData.revenue) || 0,
@@ -51,7 +57,10 @@ export default function NewJobModal({
       setFormData({
         jobNumber: '',
         clientName: '',
-        address: '',
+        street: '',
+        city: '',
+        state: '',
+        zip: '',
         status: 'In Progress',
         priority: 'Medium',
         revenue: '',
@@ -108,20 +117,72 @@ export default function NewJobModal({
             />
           </div>
 
-          {/* Address */}
+          {/* Street */}
           <div>
             <label className="block text-sm font-medium text-black mb-1">
-              Address
+              Street Address
             </label>
             <Input
               type="text"
-              placeholder="e.g., 123 Main St, Springfield"
-              value={formData.address}
+              placeholder="e.g., 123 Main St"
+              value={formData.street}
               onChange={(e) =>
-                setFormData({ ...formData, address: e.target.value })
+                setFormData({ ...formData, street: e.target.value })
               }
               className="text-black placeholder-gray-400"
             />
+          </div>
+
+          {/* City */}
+          <div>
+            <label className="block text-sm font-medium text-black mb-1">
+              City
+            </label>
+            <Input
+              type="text"
+              placeholder="e.g., Springfield"
+              value={formData.city}
+              onChange={(e) =>
+                setFormData({ ...formData, city: e.target.value })
+              }
+              className="text-black placeholder-gray-400"
+            />
+          </div>
+
+          {/* State and Zip - Two columns */}
+          <div className="grid grid-cols-2 gap-3">
+            {/* State */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                State
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., IL"
+                maxLength="2"
+                value={formData.state}
+                onChange={(e) =>
+                  setFormData({ ...formData, state: e.target.value.toUpperCase() })
+                }
+                className="text-black placeholder-gray-400"
+              />
+            </div>
+
+            {/* Zip */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Zip Code
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., 62701"
+                value={formData.zip}
+                onChange={(e) =>
+                  setFormData({ ...formData, zip: e.target.value })
+                }
+                className="text-black placeholder-gray-400"
+              />
+            </div>
           </div>
 
           {/* Status */}

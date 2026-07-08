@@ -51,6 +51,7 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                 <TableHead className="font-semibold text-black">Priority</TableHead>
                 <TableHead className="font-semibold text-black">Revenue</TableHead>
                 <TableHead className="font-semibold text-black">Created</TableHead>
+                <TableHead className="font-semibold text-black">Maintenance Date</TableHead>
                 <TableHead className="font-semibold text-black">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -59,8 +60,16 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                 <TableRow key={job.id} className="hover:bg-gray-50">
                   <TableCell className="font-medium text-black">{job.jobNumber}</TableCell>
                   <TableCell className="text-black">{job.clientName}</TableCell>
-                  <TableCell className="text-black">
-                    {job.address || '—'}
+                  <TableCell className="text-black text-sm">
+                    <div>
+                      {job.street && <div>{job.street}</div>}
+                      {(job.city || job.state || job.zip) && (
+                        <div>
+                          {job.city}{job.city && job.state ? ', ' : ''}{job.state} {job.zip}
+                        </div>
+                      )}
+                      {!job.street && !job.city && !job.state && !job.zip && '—'}
+                    </div>
                   </TableCell>
                   <TableCell>
                     <span
@@ -93,6 +102,11 @@ export default function JobsTable({ jobs, count }: { jobs: any[]; count: number 
                   </TableCell>
                   <TableCell className="text-black text-sm">
                     {new Date(job.createdAt).toLocaleDateString()}
+                  </TableCell>
+                  <TableCell className="text-black text-sm">
+                    {job.maintenanceDate
+                      ? new Date(job.maintenanceDate).toLocaleDateString()
+                      : '—'}
                   </TableCell>
                   <TableCell>
                     {job.status !== 'Completed' && (
