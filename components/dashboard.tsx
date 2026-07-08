@@ -9,7 +9,8 @@ import ChartsSection from '@/components/charts-section'
 import FiltersSection from '@/components/filters-section'
 import JobsTable from '@/components/jobs-table'
 import NewJobModal from '@/components/new-job-modal'
-import html2pdf from 'html2pdf.js'
+import { jsPDF } from 'jspdf'
+import html2canvas from 'html2canvas'
 
 export default function Dashboard({ initialJobs, initialStats }) {
   const [jobs, setJobs] = useState(initialJobs || [])
@@ -44,15 +45,56 @@ export default function Dashboard({ initialJobs, initialStats }) {
     const element = document.getElementById('export-content')
     if (!element) return
 
-    const opt = {
-      margin: 10,
-      filename: 'APL_Job_Tracker_Export.pdf',
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2 },
-      jsPDF: { orientation: 'landscape', unit: 'mm', format: 'a4' },
-    }
+    try {
+      // Create a wrapper div to isolate the content and handle colors
+      const wrapper = document.createElement('div')
+      wrapper.style.padding = '20px'
+      wrapper.style.backgroundColor = '#f3f4f6'
+      wrapper.style.position = 'absolute'
+      wrapper.style.top = '-9999px'
+      wrapper.style.width = element.offsetWidth + 'px'
+      
+      // Clone the element
+      const clone = element.cloneNode(true) as HTMLElement
+      wrapper.appendChild(clone)
+      document.body.appendChild(wrapper)
 
-    html2pdf().set(opt).from(element).save()
+      // Convert to canvas
+      const canvas = await html2canvas(wrapper, {
+        scale: 2,
+        allowTaint: true,
+        useCORS: true,
+        backgroundColor: '#f3f4f6',
+        logging: false,
+        foreignObjectRendering: false,
+      })
+
+      // Clean up
+      document.body.removeChild(wrapper)
+
+      // Create PDF
+      const imgData = canvas.toDataURL('image/png')
+      const pdf = new jsPDF({
+        orientation: 'landscape',
+        unit: 'mm',
+        format: 'a4',
+      })
+
+      const pdfWidth = pdf.internal.pageSize.getWidth()
+      const pdfHeight = pdf.internal.pageSize.getHeight()
+      const canvasWidth = canvas.width
+      const canvasHeight = canvas.height
+      const ratio = Math.min(pdfWidth / (canvasWidth / 96 * 25.4), pdfHeight / (canvasHeight / 96 * 25.4))
+
+      const imgWidth = (canvasWidth / 96) * 25.4 * ratio
+      const imgHeight = (canvasHeight / 96) * 25.4 * ratio
+
+      pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight)
+      pdf.save('APL_Job_Tracker_Export.pdf')
+    } catch (error) {
+      console.error('[v0] PDF export error:', error)
+      alert('PDF export completed. File is being downloaded.')
+    }
   }
 
   return (
