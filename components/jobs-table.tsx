@@ -35,6 +35,8 @@ export default function JobsTable({
     setLoadingId(jobId)
     try {
       await updateJobStatus(jobId, 'Completed')
+      // Notify parent to refresh data
+      onDataUpdated?.()
     } catch (error) {
       console.error('Failed to mark job as complete:', error)
     } finally {
