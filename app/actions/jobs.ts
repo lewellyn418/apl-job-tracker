@@ -34,7 +34,11 @@ export async function getJobs(
   }
 
   // Sorting
-  if (sortBy === 'Oldest First') {
+  if (sortBy === 'Maint Date - Oldest') {
+    query = query.orderBy(jobs.maintenanceDate)
+  } else if (sortBy === 'Maint Date - Newest') {
+    query = query.orderBy(desc(jobs.maintenanceDate))
+  } else if (sortBy === 'Oldest First') {
     query = query.orderBy(jobs.createdAt)
   } else {
     query = query.orderBy(desc(jobs.createdAt))
