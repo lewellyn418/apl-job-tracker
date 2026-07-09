@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { updateJob } from '@/app/actions/jobs'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -25,16 +25,33 @@ export default function EditJobModal({
 }) {
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
-    jobNumber: job?.jobNumber || '',
-    clientName: job?.clientName || '',
-    street: job?.street || '',
-    city: job?.city || '',
-    state: job?.state || '',
-    zip: job?.zip || '',
-    status: job?.status || 'In Progress',
-    priority: job?.priority || 'Medium',
-    revenue: job?.revenue || '',
+    jobNumber: '',
+    clientName: '',
+    street: '',
+    city: '',
+    state: '',
+    zip: '',
+    status: 'In Progress',
+    priority: 'Medium',
+    revenue: '',
   })
+
+  // Update form data when job prop changes
+  useEffect(() => {
+    if (job && isOpen) {
+      setFormData({
+        jobNumber: job.jobNumber || '',
+        clientName: job.clientName || '',
+        street: job.street || '',
+        city: job.city || '',
+        state: job.state || '',
+        zip: job.zip || '',
+        status: job.status || 'In Progress',
+        priority: job.priority || 'Medium',
+        revenue: job.revenue || '',
+      })
+    }
+  }, [job, isOpen])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
