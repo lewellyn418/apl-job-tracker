@@ -120,9 +120,19 @@ export async function updateJobStatus(
     updatedAt: new Date(),
   }
 
-  // Set maintenance date when marking as completed
+  // Set maintenance date when marking as completed (use UTC)
   if (newStatus === 'Completed') {
-    updateData.maintenanceDate = maintenanceDate || new Date()
+    if (maintenanceDate) {
+      updateData.maintenanceDate = maintenanceDate
+    } else {
+      // Set to today's date at midnight UTC
+      const today = new Date()
+      updateData.maintenanceDate = new Date(Date.UTC(
+        today.getUTCFullYear(),
+        today.getUTCMonth(),
+        today.getUTCDate()
+      ))
+    }
   }
 
   await db

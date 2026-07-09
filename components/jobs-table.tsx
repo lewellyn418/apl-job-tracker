@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { updateJobStatus, deleteJob } from '@/app/actions/jobs'
 import { Input } from '@/components/ui/input'
 import { Edit2, Trash2 } from 'lucide-react'
+import { formatDateUTC, parseDateInputToUTC } from '@/lib/date-utils'
 import {
   Table,
   TableBody,
@@ -47,8 +48,12 @@ export default function JobsTable({
   const handleEditMaintenanceDate = (jobId: number, currentDate: string | null) => {
     setEditingMaintenanceDate(jobId)
     if (currentDate) {
+      // Parse the stored date and convert to YYYY-MM-DD format for the input
       const date = new Date(currentDate)
-      setMaintenanceDateInput(date.toISOString().split('T')[0])
+      const utcYear = date.getUTCFullYear()
+      const utcMonth = String(date.getUTCMonth() + 1).padStart(2, '0')
+      const utcDay = String(date.getUTCDate()).padStart(2, '0')
+      setMaintenanceDateInput(`${utcYear}-${utcMonth}-${utcDay}`)
     } else {
       setMaintenanceDateInput('')
     }
@@ -59,7 +64,7 @@ export default function JobsTable({
     
     try {
       setLoadingId(jobId)
-      const dateObj = new Date(maintenanceDateInput + 'T00:00:00Z')
+      const dateObj = parseDateInputToUTC(maintenanceDateInput)
       await updateJobStatus(jobId, 'Completed', dateObj)
       setEditingMaintenanceDate(null)
       setMaintenanceDateInput('')
@@ -164,7 +169,7 @@ export default function JobsTable({
                     ${parseFloat(job.revenue).toFixed(2)}
                   </TableCell>
                   <TableCell className="text-black text-sm">
-                    {new Date(job.createdAt).toLocaleDateString()}
+                    {formatDateUTC(job.createdAt)}
                   </TableCell>
                   {isMaintenance && (
                     <TableCell className="text-black text-sm py-2 md:py-4">
@@ -197,9 +202,7 @@ export default function JobsTable({
                           onClick={() => handleEditMaintenanceDate(job.id, job.maintenanceDate)}
                           className="cursor-pointer hover:underline text-xs md:text-sm"
                         >
-                          {job.maintenanceDate
-                            ? new Date(job.maintenanceDate).toLocaleDateString()
-                            : 'Set date'}
+                          {formatDateUTC(job.maintenanceDate) !== '—' ? formatDateUTC(job.maintenanceDate) : 'Set date'}
                         </div>
                       )}
                     </TableCell>
