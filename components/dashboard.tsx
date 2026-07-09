@@ -41,6 +41,13 @@ export default function Dashboard({ initialJobs, initialStats }) {
     setStats(newStats)
   }
 
+  const handleDataUpdated = async () => {
+    const allJobs = await getJobs()
+    const newStats = await getJobStats()
+    setJobs(allJobs)
+    setStats(newStats)
+  }
+
   const handleExportPDF = async () => {
     const element = document.getElementById('export-content')
     if (!element) return
@@ -160,6 +167,7 @@ export default function Dashboard({ initialJobs, initialStats }) {
               jobs={jobs.filter((j) => j.status !== 'Completed')}
               count={stats.totalJobs - stats.completedJobs || 0}
               isMaintenance={false}
+              onDataUpdated={handleDataUpdated}
             />
           </>
         ) : (
@@ -167,6 +175,7 @@ export default function Dashboard({ initialJobs, initialStats }) {
             jobs={jobs.filter((j) => j.status === 'Completed')}
             count={stats.completedJobs || 0}
             isMaintenance={true}
+            onDataUpdated={handleDataUpdated}
           />
         )}
         </div>

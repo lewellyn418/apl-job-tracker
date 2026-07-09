@@ -16,11 +16,13 @@ import { Button } from '@/components/ui/button'
 export default function JobsTable({ 
   jobs, 
   count,
-  isMaintenance = false 
+  isMaintenance = false,
+  onDataUpdated,
 }: { 
   jobs: any[]
   count: number
   isMaintenance?: boolean
+  onDataUpdated?: () => void
 }) {
   const [loadingId, setLoadingId] = useState<number | null>(null)
   const [editingMaintenanceDate, setEditingMaintenanceDate] = useState<number | null>(null)
@@ -56,6 +58,8 @@ export default function JobsTable({
       await updateJobStatus(jobId, 'Completed', dateObj)
       setEditingMaintenanceDate(null)
       setMaintenanceDateInput('')
+      // Notify parent to refresh data
+      onDataUpdated?.()
     } catch (error) {
       console.error('Failed to update maintenance date:', error)
     } finally {
