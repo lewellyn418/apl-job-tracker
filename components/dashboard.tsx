@@ -113,26 +113,25 @@ export default function Dashboard({ initialJobs, initialStats }) {
           </Button>
         </div>
 
+        <FiltersSection
+          search={search}
+          onSearchChange={setSearch}
+          status={status}
+          onStatusChange={setStatus}
+          priority={priority}
+          onPriorityChange={setPriority}
+          sortBy={sortBy}
+          onSortByChange={setSortBy}
+        />
+
         {activeTab === 'active' ? (
-          <>
-            <FiltersSection
-              search={search}
-              onSearchChange={setSearch}
-              status={status}
-              onStatusChange={setStatus}
-              priority={priority}
-              onPriorityChange={setPriority}
-              sortBy={sortBy}
-              onSortByChange={setSortBy}
-            />
-            <JobsTable
-              jobs={jobs.filter((j) => j.status !== 'Completed')}
-              count={stats.totalJobs - stats.completedJobs || 0}
-              isMaintenance={false}
-              onDataUpdated={handleDataUpdated}
-              onEdit={handleEditJob}
-            />
-          </>
+          <JobsTable
+            jobs={jobs.filter((j) => j.status !== 'Completed')}
+            count={stats.totalJobs - stats.completedJobs || 0}
+            isMaintenance={false}
+            onDataUpdated={handleDataUpdated}
+            onEdit={handleEditJob}
+          />
         ) : (
           <JobsTable
             jobs={jobs.filter((j) => j.status === 'Completed')}
