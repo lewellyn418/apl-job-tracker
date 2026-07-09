@@ -29,9 +29,9 @@ export default function FiltersSection({
   onSortByChange: (value: string) => void
 }) {
   return (
-    <div className="bg-white rounded-lg shadow p-6 mb-6">
-      <h3 className="text-lg font-semibold text-black mb-4">Filters & Search</h3>
-      <div className="grid grid-cols-4 gap-4">
+    <div className="bg-white rounded-lg shadow p-3 md:p-6 mb-4 md:mb-6">
+      <h3 className="text-base md:text-lg font-semibold text-black mb-3 md:mb-4">Filters & Search</h3>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-4">
         {/* Search */}
         <div>
           <label className="text-sm font-medium text-black block mb-2">

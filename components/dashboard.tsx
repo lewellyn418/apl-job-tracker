@@ -127,27 +127,27 @@ export default function Dashboard({ initialJobs, initialStats }) {
           </>
         )}
 
-        <div className="px-8 py-6">
-        <div className="flex gap-2 mb-6">
+        <div className="px-4 md:px-8 py-4 md:py-6">
+        <div className="flex flex-wrap gap-1 md:gap-2 mb-4 md:mb-6">
           <Button
             onClick={() => setActiveTab('active')}
-            className={`px-6 py-2 font-medium rounded-lg transition-colors ${
+            className={`px-3 md:px-6 py-1 md:py-2 text-sm md:text-base font-medium rounded-lg transition-colors ${
               activeTab === 'active'
                 ? 'bg-blue-600 text-white'
                 : 'bg-gray-200 text-black hover:bg-gray-300'
             }`}
           >
-            Active Jobs
+            Active
           </Button>
           <Button
             onClick={() => setActiveTab('maintenance')}
-            className={`px-6 py-2 font-medium rounded-lg transition-colors ${
+            className={`px-3 md:px-6 py-1 md:py-2 text-sm md:text-base font-medium rounded-lg transition-colors ${
               activeTab === 'maintenance'
                 ? 'bg-blue-600 text-white'
                 : 'bg-gray-200 text-black hover:bg-gray-300'
             }`}
           >
-            Maintenance
+            Maint
           </Button>
         </div>
 

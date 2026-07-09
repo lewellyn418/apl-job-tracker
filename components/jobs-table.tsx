@@ -72,26 +72,26 @@ export default function JobsTable({
 
   return (
     <div>
-      <p className="text-sm text-black mb-4">
+      <p className="text-xs md:text-sm text-black mb-3 md:mb-4 px-4 md:px-0">
         Showing {pageStart} to {pageEnd} of {count} jobs
       </p>
 
       {jobs.length === 0 ? (
-        <div className="bg-white rounded-lg shadow p-12 text-center">
-          <p className="text-black">No jobs found matching your filters.</p>
+        <div className="bg-white rounded-lg shadow p-6 md:p-12 text-center mx-4 md:mx-0">
+          <p className="text-black text-sm md:text-base">No jobs found matching your filters.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow overflow-hidden">
-          <Table>
+        <div className="bg-white rounded-lg shadow overflow-x-auto mx-4 md:mx-0">
+          <Table className="text-xs md:text-sm">
             <TableHeader>
               <TableRow className="bg-gray-50">
-                <TableHead className="font-semibold text-black">Job #</TableHead>
-                <TableHead className="font-semibold text-black">Client Name</TableHead>
-                <TableHead className="font-semibold text-black">Address</TableHead>
-                <TableHead className="font-semibold text-black">Status</TableHead>
-                <TableHead className="font-semibold text-black">Priority</TableHead>
-                <TableHead className="font-semibold text-black">Revenue</TableHead>
-                <TableHead className="font-semibold text-black">Created</TableHead>
+                <TableHead className="font-semibold text-black text-xs md:text-sm">Job #</TableHead>
+                <TableHead className="font-semibold text-black text-xs md:text-sm">Client</TableHead>
+                <TableHead className="font-semibold text-black text-xs md:text-sm hidden md:table-cell">Address</TableHead>
+                <TableHead className="font-semibold text-black text-xs md:text-sm">Status</TableHead>
+                <TableHead className="font-semibold text-black text-xs md:text-sm hidden md:table-cell">Priority</TableHead>
+                <TableHead className="font-semibold text-black text-xs md:text-sm">Rev</TableHead>
+                <TableHead className="font-semibold text-black text-xs md:text-sm hidden md:table-cell">Created</TableHead>
                 {isMaintenance && (
                   <TableHead className="font-semibold text-black">Maintenance Date</TableHead>
                 )}
@@ -103,9 +103,9 @@ export default function JobsTable({
             <TableBody>
               {jobs.map((job) => (
                 <TableRow key={job.id} className="hover:bg-gray-50">
-                  <TableCell className="font-medium text-black">{job.jobNumber}</TableCell>
-                  <TableCell className="text-black">{job.clientName}</TableCell>
-                  <TableCell className="text-black text-sm">
+                  <TableCell className="font-medium text-black text-xs md:text-sm py-2 md:py-4">{job.jobNumber}</TableCell>
+                  <TableCell className="text-black text-xs md:text-sm py-2 md:py-4">{job.clientName}</TableCell>
+                  <TableCell className="text-black text-xs md:text-sm py-2 md:py-4 hidden md:table-cell">
                     <div>
                       {job.street && <div>{job.street}</div>}
                       {(job.city || job.state || job.zip) && (
