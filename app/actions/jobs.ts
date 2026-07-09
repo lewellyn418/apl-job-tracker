@@ -78,7 +78,10 @@ export async function updateJob(
   data: Partial<{
     jobNumber: string
     clientName: string
-    address: string
+    street: string
+    city: string
+    state: string
+    zip: string
     status: string
     priority: string
     revenue: number
