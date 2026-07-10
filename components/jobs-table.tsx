@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { updateJobStatus, deleteJob } from '@/app/actions/jobs'
 import { Input } from '@/components/ui/input'
-import { Edit2, Trash2 } from 'lucide-react'
+import { Edit2, Trash2, FileText } from 'lucide-react'
 import { formatDateUTC, parseDateInputToUTC } from '@/lib/date-utils'
 import {
   Table,
@@ -14,6 +14,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
+import NotesModal from '@/components/notes-modal'
 
 export default function JobsTable({ 
   jobs, 
@@ -31,6 +32,8 @@ export default function JobsTable({
   const [loadingId, setLoadingId] = useState<number | null>(null)
   const [editingMaintenanceDate, setEditingMaintenanceDate] = useState<number | null>(null)
   const [maintenanceDateInput, setMaintenanceDateInput] = useState<string>('')
+  const [notesModalOpen, setNotesModalOpen] = useState(false)
+  const [selectedJobNotes, setSelectedJobNotes] = useState<{ notes?: string | null; jobNumber: string } | null>(null)
 
   const handleMarkComplete = async (jobId: number) => {
     setLoadingId(jobId)
@@ -90,6 +93,14 @@ export default function JobsTable({
     } finally {
       setLoadingId(null)
     }
+  }
+
+  const handleShowNotes = (job: any) => {
+    setSelectedJobNotes({
+      notes: job.notes,
+      jobNumber: job.jobNumber,
+    })
+    setNotesModalOpen(true)
   }
   const displayCount = jobs.length
   const pageStart = displayCount > 0 ? 1 : 0
@@ -220,6 +231,15 @@ export default function JobsTable({
                         <Edit2 className="h-3 md:h-4 w-3 md:w-4" />
                       </Button>
                       <Button
+                        onClick={() => handleShowNotes(job)}
+                        disabled={loadingId === job.id}
+                        size="sm"
+                        className="bg-purple-600 hover:bg-purple-700 text-white text-xs md:text-sm py-1"
+                        title="View notes"
+                      >
+                        <FileText className="h-3 md:h-4 w-3 md:w-4" />
+                      </Button>
+                      <Button
                         onClick={() => handleDeleteJob(job.id)}
                         disabled={loadingId === job.id}
                         size="sm"
@@ -247,6 +267,16 @@ export default function JobsTable({
           </Table>
         </div>
       )}
+
+      <NotesModal
+        isOpen={notesModalOpen}
+        onClose={() => {
+          setNotesModalOpen(false)
+          setSelectedJobNotes(null)
+        }}
+        notes={selectedJobNotes?.notes}
+        jobNumber={selectedJobNotes?.jobNumber || ''}
+      />
     </div>
   )
 }
