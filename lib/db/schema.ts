@@ -66,6 +66,8 @@ export const jobs = pgTable('jobs', {
   status: varchar('status', { length: 50 }).notNull().default('In Progress'),
   priority: varchar('priority', { length: 50 }).notNull().default('Medium'),
   revenue: decimal('revenue', { precision: 10, scale: 2 }).notNull().default('0'),
+  fenceType: varchar('fence_type', { length: 100 }),
+  linerFeet: decimal('liner_feet', { precision: 10, scale: 2 }),
   notes: text('notes'),
   maintenanceDate: timestamp('maintenance_date'),
   createdAt: timestamp('created_at').notNull().defaultNow(),

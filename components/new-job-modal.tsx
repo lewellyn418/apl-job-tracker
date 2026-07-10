@@ -33,6 +33,8 @@ export default function NewJobModal({
     status: 'In Progress',
     priority: 'Medium',
     revenue: '',
+    fenceType: '',
+    linerFeet: '',
   })
   const [isLoading, setIsLoading] = useState(false)
 
@@ -51,6 +53,8 @@ export default function NewJobModal({
         status: formData.status,
         priority: formData.priority,
         revenue: parseFloat(formData.revenue) || 0,
+        fenceType: formData.fenceType,
+        linerFeet: parseFloat(formData.linerFeet) || 0,
       })
 
       // Reset form
@@ -64,6 +68,8 @@ export default function NewJobModal({
         status: 'In Progress',
         priority: 'Medium',
         revenue: '',
+        fenceType: '',
+        linerFeet: '',
       })
 
       onJobCreated()
@@ -240,6 +246,39 @@ export default function NewJobModal({
               value={formData.revenue}
               onChange={(e) =>
                 setFormData({ ...formData, revenue: e.target.value })
+              }
+              step="0.01"
+              className="text-black placeholder-gray-400"
+            />
+          </div>
+
+          {/* Fence Type */}
+          <div>
+            <label className="block text-sm font-medium text-black mb-1">
+              Fence Type
+            </label>
+            <Input
+              type="text"
+              placeholder="e.g., Vinyl, Wood, Aluminum"
+              value={formData.fenceType}
+              onChange={(e) =>
+                setFormData({ ...formData, fenceType: e.target.value })
+              }
+              className="text-black placeholder-gray-400"
+            />
+          </div>
+
+          {/* Liner Feet */}
+          <div>
+            <label className="block text-sm font-medium text-black mb-1">
+              Liner Feet
+            </label>
+            <Input
+              type="number"
+              placeholder="e.g., 150"
+              value={formData.linerFeet}
+              onChange={(e) =>
+                setFormData({ ...formData, linerFeet: e.target.value })
               }
               step="0.01"
               className="text-black placeholder-gray-400"

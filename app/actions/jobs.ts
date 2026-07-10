@@ -57,6 +57,8 @@ export async function createJob(data: {
   status?: string
   priority?: string
   revenue?: number
+  fenceType?: string
+  linerFeet?: number
 }) {
   const result = await db
     .insert(jobs)
@@ -70,6 +72,8 @@ export async function createJob(data: {
       status: data.status || 'In Progress',
       priority: data.priority || 'Medium',
       revenue: data.revenue ? data.revenue.toString() : '0',
+      fenceType: data.fenceType || null,
+      linerFeet: data.linerFeet ? data.linerFeet.toString() : null,
     })
     .returning()
 
