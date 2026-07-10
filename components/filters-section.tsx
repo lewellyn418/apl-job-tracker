@@ -93,6 +93,8 @@ export default function FiltersSection({
             <SelectContent>
               <SelectItem value="Newest First">Newest First</SelectItem>
               <SelectItem value="Oldest First">Oldest First</SelectItem>
+              <SelectItem value="Maint Date - Newest">Maint Date - Newest</SelectItem>
+              <SelectItem value="Maint Date - Oldest">Maint Date - Oldest</SelectItem>
             </SelectContent>
           </Select>
         </div>

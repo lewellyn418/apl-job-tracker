@@ -9,8 +9,8 @@ import ChartsSection from '@/components/charts-section'
 import FiltersSection from '@/components/filters-section'
 import JobsTable from '@/components/jobs-table'
 import NewJobModal from '@/components/new-job-modal'
-import { jsPDF } from 'jspdf'
-import html2canvas from 'html2canvas'
+import EditJobModal from '@/components/edit-job-modal'
+
 
 export default function Dashboard({ initialJobs, initialStats }) {
   const [jobs, setJobs] = useState(initialJobs || [])
@@ -21,6 +21,8 @@ export default function Dashboard({ initialJobs, initialStats }) {
   const [sortBy, setSortBy] = useState('Newest First')
   const [showStats, setShowStats] = useState(true)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false)
+  const [editingJob, setEditingJob] = useState<any>(null)
   const [activeTab, setActiveTab] = useState<'active' | 'maintenance'>('active')
 
   useEffect(() => {
@@ -48,60 +50,14 @@ export default function Dashboard({ initialJobs, initialStats }) {
     setStats(newStats)
   }
 
-  const handleExportPDF = async () => {
-    const element = document.getElementById('export-content')
-    if (!element) return
+  const handleEditJob = (job: any) => {
+    setEditingJob(job)
+    setIsEditModalOpen(true)
+  }
 
-    try {
-      // Create a wrapper div to isolate the content and handle colors
-      const wrapper = document.createElement('div')
-      wrapper.style.padding = '20px'
-      wrapper.style.backgroundColor = '#f3f4f6'
-      wrapper.style.position = 'absolute'
-      wrapper.style.top = '-9999px'
-      wrapper.style.width = element.offsetWidth + 'px'
-      
-      // Clone the element
-      const clone = element.cloneNode(true) as HTMLElement
-      wrapper.appendChild(clone)
-      document.body.appendChild(wrapper)
-
-      // Convert to canvas
-      const canvas = await html2canvas(wrapper, {
-        scale: 2,
-        allowTaint: true,
-        useCORS: true,
-        backgroundColor: '#f3f4f6',
-        logging: false,
-        foreignObjectRendering: false,
-      })
-
-      // Clean up
-      document.body.removeChild(wrapper)
-
-      // Create PDF
-      const imgData = canvas.toDataURL('image/png')
-      const pdf = new jsPDF({
-        orientation: 'landscape',
-        unit: 'mm',
-        format: 'a4',
-      })
-
-      const pdfWidth = pdf.internal.pageSize.getWidth()
-      const pdfHeight = pdf.internal.pageSize.getHeight()
-      const canvasWidth = canvas.width
-      const canvasHeight = canvas.height
-      const ratio = Math.min(pdfWidth / (canvasWidth / 96 * 25.4), pdfHeight / (canvasHeight / 96 * 25.4))
-
-      const imgWidth = (canvasWidth / 96) * 25.4 * ratio
-      const imgHeight = (canvasHeight / 96) * 25.4 * ratio
-
-      pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight)
-      pdf.save('APL_Job_Tracker_Export.pdf')
-    } catch (error) {
-      console.error('[v0] PDF export error:', error)
-      alert('PDF export completed. File is being downloaded.')
-    }
+  const handleEditModalClose = () => {
+    setIsEditModalOpen(false)
+    setEditingJob(null)
   }
 
   return (
@@ -110,13 +66,19 @@ export default function Dashboard({ initialJobs, initialStats }) {
         onToggleStats={() => setShowStats(!showStats)}
         showStats={showStats}
         onNewJob={() => setIsModalOpen(true)}
-        onExportPDF={handleExportPDF}
       />
 
       <NewJobModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onJobCreated={handleJobCreated}
+      />
+
+      <EditJobModal
+        isOpen={isEditModalOpen}
+        onClose={handleEditModalClose}
+        job={editingJob}
+        onJobUpdated={handleDataUpdated}
       />
 
       <div id="export-content" className="bg-gray-50">
@@ -151,31 +113,32 @@ export default function Dashboard({ initialJobs, initialStats }) {
           </Button>
         </div>
 
+        <FiltersSection
+          search={search}
+          onSearchChange={setSearch}
+          status={status}
+          onStatusChange={setStatus}
+          priority={priority}
+          onPriorityChange={setPriority}
+          sortBy={sortBy}
+          onSortByChange={setSortBy}
+        />
+
         {activeTab === 'active' ? (
-          <>
-            <FiltersSection
-              search={search}
-              onSearchChange={setSearch}
-              status={status}
-              onStatusChange={setStatus}
-              priority={priority}
-              onPriorityChange={setPriority}
-              sortBy={sortBy}
-              onSortByChange={setSortBy}
-            />
-            <JobsTable
-              jobs={jobs.filter((j) => j.status !== 'Completed')}
-              count={stats.totalJobs - stats.completedJobs || 0}
-              isMaintenance={false}
-              onDataUpdated={handleDataUpdated}
-            />
-          </>
+          <JobsTable
+            jobs={jobs.filter((j) => j.status !== 'Completed')}
+            count={stats.totalJobs - stats.completedJobs || 0}
+            isMaintenance={false}
+            onDataUpdated={handleDataUpdated}
+            onEdit={handleEditJob}
+          />
         ) : (
           <JobsTable
             jobs={jobs.filter((j) => j.status === 'Completed')}
             count={stats.completedJobs || 0}
             isMaintenance={true}
             onDataUpdated={handleDataUpdated}
+            onEdit={handleEditJob}
           />
         )}
         </div>
