@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { updateJobStatus, deleteJob } from '@/app/actions/jobs'
 import { Input } from '@/components/ui/input'
-import { Edit2, Trash2 } from 'lucide-react'
+import { Edit2, Trash2, FileText } from 'lucide-react'
 import { formatDateUTC, parseDateInputToUTC } from '@/lib/date-utils'
 import {
   Table,
@@ -14,6 +14,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
+import NotesEditModal from '@/components/notes-edit-modal'
 
 export default function JobsTable({ 
   jobs, 
@@ -31,6 +32,8 @@ export default function JobsTable({
   const [loadingId, setLoadingId] = useState<number | null>(null)
   const [editingMaintenanceDate, setEditingMaintenanceDate] = useState<number | null>(null)
   const [maintenanceDateInput, setMaintenanceDateInput] = useState<string>('')
+  const [notesModalOpen, setNotesModalOpen] = useState(false)
+  const [selectedJobForNotes, setSelectedJobForNotes] = useState<any>(null)
 
   const handleMarkComplete = async (jobId: number) => {
     setLoadingId(jobId)
@@ -83,6 +86,7 @@ export default function JobsTable({
     try {
       setLoadingId(jobId)
       await deleteJob(jobId)
+      // Notify parent to refresh data
       onDataUpdated?.()
     } catch (error) {
       console.error('Failed to delete job:', error)
@@ -91,6 +95,17 @@ export default function JobsTable({
       setLoadingId(null)
     }
   }
+
+  const handleEditNotes = (job: any) => {
+    setSelectedJobForNotes(job)
+    setNotesModalOpen(true)
+  }
+
+  const handleNotesModalClose = () => {
+    setNotesModalOpen(false)
+    setSelectedJobForNotes(null)
+  }
+
   const displayCount = jobs.length
   const pageStart = displayCount > 0 ? 1 : 0
   const pageEnd = displayCount
@@ -220,6 +235,15 @@ export default function JobsTable({
                         <Edit2 className="h-3 md:h-4 w-3 md:w-4" />
                       </Button>
                       <Button
+                        onClick={() => handleEditNotes(job)}
+                        disabled={loadingId === job.id}
+                        size="sm"
+                        className="bg-purple-600 hover:bg-purple-700 text-white text-xs md:text-sm py-1"
+                        title="Edit notes"
+                      >
+                        <FileText className="h-3 md:h-4 w-3 md:w-4" />
+                      </Button>
+                      <Button
                         onClick={() => handleDeleteJob(job.id)}
                         disabled={loadingId === job.id}
                         size="sm"
@@ -247,6 +271,17 @@ export default function JobsTable({
           </Table>
         </div>
       )}
+
+      <NotesEditModal
+        isOpen={notesModalOpen}
+        onClose={handleNotesModalClose}
+        jobId={selectedJobForNotes?.id}
+        jobNumber={selectedJobForNotes?.jobNumber}
+        initialNotes={selectedJobForNotes?.notes}
+        onSave={() => {
+          onDataUpdated?.()
+        }}
+      />
     </div>
   )
 }
