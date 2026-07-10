@@ -33,6 +33,8 @@ export default function NewJobModal({
     status: 'In Progress',
     priority: 'Medium',
     revenue: '',
+    fenceType: '',
+    linerFeet: '',
   })
   const [isLoading, setIsLoading] = useState(false)
 
@@ -51,6 +53,8 @@ export default function NewJobModal({
         status: formData.status,
         priority: formData.priority,
         revenue: parseFloat(formData.revenue) || 0,
+        fenceType: formData.fenceType,
+        linerFeet: formData.linerFeet ? parseFloat(formData.linerFeet) : null,
       })
 
       // Reset form
@@ -64,6 +68,8 @@ export default function NewJobModal({
         status: 'In Progress',
         priority: 'Medium',
         revenue: '',
+        fenceType: '',
+        linerFeet: '',
       })
 
       onJobCreated()
@@ -244,6 +250,48 @@ export default function NewJobModal({
               step="0.01"
               className="text-black placeholder-gray-400"
             />
+          </div>
+
+          {/* Fence Specifications Section */}
+          <div className="border-t pt-4 mt-4">
+            <h3 className="text-lg font-semibold text-black mb-4">Fence Specifications</h3>
+            
+            {/* Fence Type and Liner Feet - Two columns */}
+            <div className="grid grid-cols-2 gap-3">
+              {/* Fence Type */}
+              <div>
+                <label className="block text-sm font-medium text-black mb-1">
+                  Fence Type
+                </label>
+                <Input
+                  type="text"
+                  placeholder="e.g., Wood, Vinyl, Chain Link, Aluminum"
+                  value={formData.fenceType}
+                  onChange={(e) =>
+                    setFormData({ ...formData, fenceType: e.target.value })
+                  }
+                  className="text-black placeholder-gray-400"
+                />
+              </div>
+
+              {/* Liner Feet */}
+              <div>
+                <label className="block text-sm font-medium text-black mb-1">
+                  Liner Feet
+                </label>
+                <Input
+                  type="number"
+                  placeholder="0"
+                  value={formData.linerFeet}
+                  onChange={(e) =>
+                    setFormData({ ...formData, linerFeet: e.target.value })
+                  }
+                  step="0.01"
+                  min="0"
+                  className="text-black placeholder-gray-400"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Buttons */}
