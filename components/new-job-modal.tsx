@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import {
   Select,
   SelectContent,
@@ -34,11 +35,9 @@ export default function NewJobModal({
     revenue: '',
   })
   const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError(null)
     setIsLoading(true)
 
     try {
@@ -54,7 +53,7 @@ export default function NewJobModal({
         revenue: parseFloat(formData.revenue) || 0,
       })
 
-      // Reset form only on success
+      // Reset form
       setFormData({
         jobNumber: '',
         clientName: '',
@@ -69,10 +68,8 @@ export default function NewJobModal({
 
       onJobCreated()
       onClose()
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to create job'
-      setError(errorMessage)
-      console.error('Error creating job:', err)
+    } catch (error) {
+      console.error('Error creating job:', error)
     } finally {
       setIsLoading(false)
     }
@@ -85,19 +82,13 @@ export default function NewJobModal({
       <div className="bg-white rounded-lg shadow-lg p-8 w-96">
         <h2 className="text-2xl font-bold text-black mb-6">New Job</h2>
 
-        {error && (
-          <div className="mb-4 p-2 bg-red-100 border border-red-400 text-red-700 text-sm rounded">
-            {error}
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Job Number */}
           <div>
             <label className="block text-sm font-medium text-black mb-1">
               Job Number *
             </label>
-            <input
+            <Input
               type="text"
               placeholder="e.g., APL-001"
               value={formData.jobNumber}
@@ -105,7 +96,7 @@ export default function NewJobModal({
                 setFormData({ ...formData, jobNumber: e.target.value })
               }
               required
-              className="text-black placeholder-gray-400 h-8 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-2.5 py-1 text-base transition-colors outline-none"
+              className="text-black placeholder-gray-400"
             />
           </div>
 
@@ -114,7 +105,7 @@ export default function NewJobModal({
             <label className="block text-sm font-medium text-black mb-1">
               Client Name *
             </label>
-            <input
+            <Input
               type="text"
               placeholder="e.g., John Smith"
               value={formData.clientName}
@@ -122,7 +113,7 @@ export default function NewJobModal({
                 setFormData({ ...formData, clientName: e.target.value })
               }
               required
-              className="text-black placeholder-gray-400 h-8 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-2.5 py-1 text-base transition-colors outline-none"
+              className="text-black placeholder-gray-400"
             />
           </div>
 
@@ -131,14 +122,14 @@ export default function NewJobModal({
             <label className="block text-sm font-medium text-black mb-1">
               Street Address
             </label>
-            <input
+            <Input
               type="text"
               placeholder="e.g., 123 Main St"
               value={formData.street}
               onChange={(e) =>
                 setFormData({ ...formData, street: e.target.value })
               }
-              className="text-black placeholder-gray-400 h-8 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-2.5 py-1 text-base transition-colors outline-none"
+              className="text-black placeholder-gray-400"
             />
           </div>
 
@@ -147,14 +138,14 @@ export default function NewJobModal({
             <label className="block text-sm font-medium text-black mb-1">
               City
             </label>
-            <input
+            <Input
               type="text"
               placeholder="e.g., Springfield"
               value={formData.city}
               onChange={(e) =>
                 setFormData({ ...formData, city: e.target.value })
               }
-              className="text-black placeholder-gray-400 h-8 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-2.5 py-1 text-base transition-colors outline-none"
+              className="text-black placeholder-gray-400"
             />
           </div>
 
@@ -165,15 +156,15 @@ export default function NewJobModal({
               <label className="block text-sm font-medium text-black mb-1">
                 State
               </label>
-              <input
+              <Input
                 type="text"
                 placeholder="e.g., IL"
-                maxLength={2}
+                maxLength="2"
                 value={formData.state}
                 onChange={(e) =>
                   setFormData({ ...formData, state: e.target.value.toUpperCase() })
                 }
-                className="text-black placeholder-gray-400 h-8 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-2.5 py-1 text-base transition-colors outline-none"
+                className="text-black placeholder-gray-400"
               />
             </div>
 
@@ -182,14 +173,14 @@ export default function NewJobModal({
               <label className="block text-sm font-medium text-black mb-1">
                 Zip Code
               </label>
-              <input
+              <Input
                 type="text"
                 placeholder="e.g., 62701"
                 value={formData.zip}
                 onChange={(e) =>
                   setFormData({ ...formData, zip: e.target.value })
                 }
-                className="text-black placeholder-gray-400 h-8 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-2.5 py-1 text-base transition-colors outline-none"
+                className="text-black placeholder-gray-400"
               />
             </div>
           </div>
@@ -243,7 +234,7 @@ export default function NewJobModal({
             <label className="block text-sm font-medium text-black mb-1">
               Revenue
             </label>
-            <input
+            <Input
               type="number"
               placeholder="e.g., 1500"
               value={formData.revenue}
@@ -251,7 +242,7 @@ export default function NewJobModal({
                 setFormData({ ...formData, revenue: e.target.value })
               }
               step="0.01"
-              className="text-black placeholder-gray-400 h-8 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-2.5 py-1 text-base transition-colors outline-none"
+              className="text-black placeholder-gray-400"
             />
           </div>
 
