@@ -89,41 +89,44 @@ export default function NewJobModal({
         <h2 className="text-2xl font-bold text-black mb-6">New Job</h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Job Number */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Job Number *
-            </label>
-            <Input
-              type="text"
-              placeholder="e.g., APL-001"
-              value={formData.jobNumber}
-              onChange={(e) =>
-                setFormData({ ...formData, jobNumber: e.target.value })
-              }
-              required
-              className="text-black placeholder-gray-400"
-            />
+          {/* Job Number and Client Name - Two columns */}
+          <div className="grid grid-cols-2 gap-3">
+            {/* Job Number */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Job Number *
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., APL-001"
+                value={formData.jobNumber}
+                onChange={(e) =>
+                  setFormData({ ...formData, jobNumber: e.target.value })
+                }
+                required
+                className="text-black placeholder-gray-400"
+              />
+            </div>
+
+            {/* Client Name */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Client Name *
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., John Smith"
+                value={formData.clientName}
+                onChange={(e) =>
+                  setFormData({ ...formData, clientName: e.target.value })
+                }
+                required
+                className="text-black placeholder-gray-400"
+              />
+            </div>
           </div>
 
-          {/* Client Name */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Client Name *
-            </label>
-            <Input
-              type="text"
-              placeholder="e.g., John Smith"
-              value={formData.clientName}
-              onChange={(e) =>
-                setFormData({ ...formData, clientName: e.target.value })
-              }
-              required
-              className="text-black placeholder-gray-400"
-            />
-          </div>
-
-          {/* Street */}
+          {/* Street Address - Full width */}
           <div>
             <label className="block text-sm font-medium text-black mb-1">
               Street Address
@@ -139,27 +142,27 @@ export default function NewJobModal({
             />
           </div>
 
-          {/* City */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              City
-            </label>
-            <Input
-              type="text"
-              placeholder="e.g., Springfield"
-              value={formData.city}
-              onChange={(e) =>
-                setFormData({ ...formData, city: e.target.value })
-              }
-              className="text-black placeholder-gray-400"
-            />
-          </div>
+          {/* City, State, Zip - Three columns */}
+          <div className="grid grid-cols-3 gap-2">
+            {/* City */}
+            <div>
+              <label className="block text-xs font-medium text-black mb-1">
+                City
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., Springfield"
+                value={formData.city}
+                onChange={(e) =>
+                  setFormData({ ...formData, city: e.target.value })
+                }
+                className="text-black placeholder-gray-400"
+              />
+            </div>
 
-          {/* State and Zip - Two columns */}
-          <div className="grid grid-cols-2 gap-3">
             {/* State */}
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-xs font-medium text-black mb-1">
                 State
               </label>
               <Input
@@ -176,7 +179,7 @@ export default function NewJobModal({
 
             {/* Zip */}
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-xs font-medium text-black mb-1">
                 Zip Code
               </label>
               <Input
