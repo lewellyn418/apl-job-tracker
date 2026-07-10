@@ -34,11 +34,7 @@ export async function getJobs(
   }
 
   // Sorting
-  if (sortBy === 'Maint Date - Oldest') {
-    query = query.orderBy(jobs.maintenanceDate)
-  } else if (sortBy === 'Maint Date - Newest') {
-    query = query.orderBy(desc(jobs.maintenanceDate))
-  } else if (sortBy === 'Oldest First') {
+  if (sortBy === 'Oldest First') {
     query = query.orderBy(jobs.createdAt)
   } else {
     query = query.orderBy(desc(jobs.createdAt))
@@ -82,10 +78,7 @@ export async function updateJob(
   data: Partial<{
     jobNumber: string
     clientName: string
-    street: string
-    city: string
-    state: string
-    zip: string
+    address: string
     status: string
     priority: string
     revenue: number
@@ -120,19 +113,9 @@ export async function updateJobStatus(
     updatedAt: new Date(),
   }
 
-  // Set maintenance date when marking as completed (use UTC)
+  // Set maintenance date when marking as completed
   if (newStatus === 'Completed') {
-    if (maintenanceDate) {
-      updateData.maintenanceDate = maintenanceDate
-    } else {
-      // Set to today's date at midnight UTC
-      const today = new Date()
-      updateData.maintenanceDate = new Date(Date.UTC(
-        today.getUTCFullYear(),
-        today.getUTCMonth(),
-        today.getUTCDate()
-      ))
-    }
+    updateData.maintenanceDate = maintenanceDate || new Date()
   }
 
   await db
