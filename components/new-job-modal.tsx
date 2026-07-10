@@ -93,46 +93,46 @@ export default function NewJobModal({
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg p-8 w-96">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <h2 className="text-2xl font-bold text-black mb-6">New Job</h2>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Job Number */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Job Number *
-            </label>
-            <Input
-              type="text"
-              placeholder="e.g., APL-001"
-              value={formData.jobNumber}
-              onChange={(e) =>
-                setFormData({ ...formData, jobNumber: e.target.value })
-              }
-              required
-              className="text-black placeholder-gray-400"
-            />
+        <form onSubmit={handleSubmit} className="space-y-3">
+          {/* Job Number and Client Name */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Job Number *
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., APL-001"
+                value={formData.jobNumber}
+                onChange={(e) =>
+                  setFormData({ ...formData, jobNumber: e.target.value })
+                }
+                required
+                className="text-black placeholder-gray-400 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Client Name *
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., John Smith"
+                value={formData.clientName}
+                onChange={(e) =>
+                  setFormData({ ...formData, clientName: e.target.value })
+                }
+                required
+                className="text-black placeholder-gray-400 text-sm"
+              />
+            </div>
           </div>
 
-          {/* Client Name */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Client Name *
-            </label>
-            <Input
-              type="text"
-              placeholder="e.g., John Smith"
-              value={formData.clientName}
-              onChange={(e) =>
-                setFormData({ ...formData, clientName: e.target.value })
-              }
-              required
-              className="text-black placeholder-gray-400"
-            />
-          </div>
-
-          {/* Street */}
+          {/* Street Address */}
           <div>
             <label className="block text-sm font-medium text-black mb-1">
               Street Address
@@ -144,29 +144,26 @@ export default function NewJobModal({
               onChange={(e) =>
                 setFormData({ ...formData, street: e.target.value })
               }
-              className="text-black placeholder-gray-400"
+              className="text-black placeholder-gray-400 text-sm"
             />
           </div>
 
-          {/* City */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              City
-            </label>
-            <Input
-              type="text"
-              placeholder="e.g., Springfield"
-              value={formData.city}
-              onChange={(e) =>
-                setFormData({ ...formData, city: e.target.value })
-              }
-              className="text-black placeholder-gray-400"
-            />
-          </div>
-
-          {/* State and Zip - Two columns */}
-          <div className="grid grid-cols-2 gap-3">
-            {/* State */}
+          {/* City, State, Zip */}
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                City
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., Springfield"
+                value={formData.city}
+                onChange={(e) =>
+                  setFormData({ ...formData, city: e.target.value })
+                }
+                className="text-black placeholder-gray-400 text-sm"
+              />
+            </div>
             <div>
               <label className="block text-sm font-medium text-black mb-1">
                 State
@@ -174,16 +171,14 @@ export default function NewJobModal({
               <Input
                 type="text"
                 placeholder="e.g., IL"
-                maxLength="2"
                 value={formData.state}
                 onChange={(e) =>
-                  setFormData({ ...formData, state: e.target.value.toUpperCase() })
+                  setFormData({ ...formData, state: e.target.value })
                 }
-                className="text-black placeholder-gray-400"
+                className="text-black placeholder-gray-400 text-sm"
+                maxLength={2}
               />
             </div>
-
-            {/* Zip */}
             <div>
               <label className="block text-sm font-medium text-black mb-1">
                 Zip Code
@@ -195,78 +190,66 @@ export default function NewJobModal({
                 onChange={(e) =>
                   setFormData({ ...formData, zip: e.target.value })
                 }
-                className="text-black placeholder-gray-400"
+                className="text-black placeholder-gray-400 text-sm"
               />
             </div>
           </div>
 
-          {/* Status */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Status
-            </label>
-            <Select
-              value={formData.status}
-              onValueChange={(value) =>
-                setFormData({ ...formData, status: value })
-              }
-            >
-              <SelectTrigger className="text-black">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="In Progress">In Progress</SelectItem>
-                <SelectItem value="Completed">Completed</SelectItem>
-                <SelectItem value="On Hold">On Hold</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Priority */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Priority
-            </label>
-            <Select
-              value={formData.priority}
-              onValueChange={(value) =>
-                setFormData({ ...formData, priority: value })
-              }
-            >
-              <SelectTrigger className="text-black">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Low">Low</SelectItem>
-                <SelectItem value="Medium">Medium</SelectItem>
-                <SelectItem value="High">High</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Revenue */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Revenue
-            </label>
-            <Input
-              type="number"
-              placeholder="e.g., 1500"
-              value={formData.revenue}
-              onChange={(e) =>
-                setFormData({ ...formData, revenue: e.target.value })
-              }
-              step="0.01"
-              className="text-black placeholder-gray-400"
-            />
+          {/* Status, Priority, Revenue */}
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Status
+              </label>
+              <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
+                <SelectTrigger className="text-black text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="In Progress">In Progress</SelectItem>
+                  <SelectItem value="Completed">Completed</SelectItem>
+                  <SelectItem value="On Hold">On Hold</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Priority
+              </label>
+              <Select value={formData.priority} onValueChange={(value) => setFormData({ ...formData, priority: value })}>
+                <SelectTrigger className="text-black text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Low">Low</SelectItem>
+                  <SelectItem value="Medium">Medium</SelectItem>
+                  <SelectItem value="High">High</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Revenue
+              </label>
+              <Input
+                type="number"
+                placeholder="e.g., 1500"
+                value={formData.revenue}
+                onChange={(e) =>
+                  setFormData({ ...formData, revenue: e.target.value })
+                }
+                step="0.01"
+                className="text-black placeholder-gray-400 text-sm"
+              />
+            </div>
           </div>
 
           {/* Job Details Section */}
-          <div className="border-t pt-4 mt-4 col-span-full">
-            <h3 className="text-lg font-semibold text-black mb-4">Job Details</h3>
+          <div className="border-t pt-3 mt-3 col-span-full">
+            <h3 className="text-base font-semibold text-black mb-2">Job Details</h3>
             
             {/* Start Date and Finish Date - Two columns */}
-            <div className="grid grid-cols-2 gap-3 mb-4">
+            <div className="grid grid-cols-2 gap-3 mb-2">
               {/* Start Date */}
               <div>
                 <label className="block text-sm font-medium text-black mb-1 flex items-center gap-2">
@@ -316,8 +299,8 @@ export default function NewJobModal({
           </div>
 
           {/* Fence Specifications Section */}
-          <div className="border-t pt-4 mt-4">
-            <h3 className="text-lg font-semibold text-black mb-4">Fence Specifications</h3>
+          <div className="border-t pt-3 mt-3">
+            <h3 className="text-base font-semibold text-black mb-2">Fence Specifications</h3>
             
             {/* Fence Type and Liner Feet - Two columns */}
             <div className="grid grid-cols-2 gap-3">
@@ -358,19 +341,18 @@ export default function NewJobModal({
           </div>
 
           {/* Buttons */}
-          <div className="flex gap-3 mt-6">
+          <div className="flex gap-2 justify-end pt-3 border-t mt-3">
             <Button
               type="button"
               onClick={onClose}
-              className="flex-1 bg-gray-300 hover:bg-gray-400 text-black"
-              disabled={isLoading}
+              className="bg-gray-300 hover:bg-gray-400 text-black text-sm py-1 px-3"
             >
               Cancel
             </Button>
             <Button
               type="submit"
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
               disabled={isLoading}
+              className="bg-blue-500 hover:bg-blue-600 text-white text-sm py-1 px-3"
             >
               {isLoading ? 'Creating...' : 'Create Job'}
             </Button>
