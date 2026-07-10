@@ -194,48 +194,87 @@ export default function NewJobModal({
             </div>
           </div>
 
-          {/* Status */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Status
-            </label>
-            <Select
-              value={formData.status}
-              onValueChange={(value) =>
-                setFormData({ ...formData, status: value })
-              }
-            >
-              <SelectTrigger className="text-black">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="In Progress">In Progress</SelectItem>
-                <SelectItem value="Completed">Completed</SelectItem>
-                <SelectItem value="On Hold">On Hold</SelectItem>
-              </SelectContent>
-            </Select>
+          {/* Fence Type and Liner Feet - Two columns */}
+          <div className="grid grid-cols-2 gap-3">
+            {/* Fence Type */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Fence Type
+              </label>
+              <Input
+                type="text"
+                placeholder="e.g., Vinyl, Wood"
+                value={formData.fenceType}
+                onChange={(e) =>
+                  setFormData({ ...formData, fenceType: e.target.value })
+                }
+                className="text-black placeholder-gray-400"
+              />
+            </div>
+
+            {/* Liner Feet */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Liner Feet
+              </label>
+              <Input
+                type="number"
+                placeholder="e.g., 150"
+                value={formData.linerFeet}
+                onChange={(e) =>
+                  setFormData({ ...formData, linerFeet: e.target.value })
+                }
+                step="0.01"
+                className="text-black placeholder-gray-400"
+              />
+            </div>
           </div>
 
-          {/* Priority */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Priority
-            </label>
-            <Select
-              value={formData.priority}
-              onValueChange={(value) =>
-                setFormData({ ...formData, priority: value })
-              }
-            >
-              <SelectTrigger className="text-black">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Low">Low</SelectItem>
-                <SelectItem value="Medium">Medium</SelectItem>
-                <SelectItem value="High">High</SelectItem>
-              </SelectContent>
-            </Select>
+          {/* Status and Priority - Two columns */}
+          <div className="grid grid-cols-2 gap-3">
+            {/* Status */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Status
+              </label>
+              <Select
+                value={formData.status}
+                onValueChange={(value) =>
+                  setFormData({ ...formData, status: value })
+                }
+              >
+                <SelectTrigger className="text-black">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="In Progress">In Progress</SelectItem>
+                  <SelectItem value="Completed">Completed</SelectItem>
+                  <SelectItem value="On Hold">On Hold</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Priority */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Priority
+              </label>
+              <Select
+                value={formData.priority}
+                onValueChange={(value) =>
+                  setFormData({ ...formData, priority: value })
+                }
+              >
+                <SelectTrigger className="text-black">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Low">Low</SelectItem>
+                  <SelectItem value="Medium">Medium</SelectItem>
+                  <SelectItem value="High">High</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           {/* Revenue */}
@@ -249,39 +288,6 @@ export default function NewJobModal({
               value={formData.revenue}
               onChange={(e) =>
                 setFormData({ ...formData, revenue: e.target.value })
-              }
-              step="0.01"
-              className="text-black placeholder-gray-400"
-            />
-          </div>
-
-          {/* Fence Type */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Fence Type
-            </label>
-            <Input
-              type="text"
-              placeholder="e.g., Vinyl, Wood, Aluminum"
-              value={formData.fenceType}
-              onChange={(e) =>
-                setFormData({ ...formData, fenceType: e.target.value })
-              }
-              className="text-black placeholder-gray-400"
-            />
-          </div>
-
-          {/* Liner Feet */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Liner Feet
-            </label>
-            <Input
-              type="number"
-              placeholder="e.g., 150"
-              value={formData.linerFeet}
-              onChange={(e) =>
-                setFormData({ ...formData, linerFeet: e.target.value })
               }
               step="0.01"
               className="text-black placeholder-gray-400"
