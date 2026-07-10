@@ -35,9 +35,11 @@ export default function NewJobModal({
     revenue: '',
   })
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError(null)
     setIsLoading(true)
 
     try {
@@ -53,7 +55,7 @@ export default function NewJobModal({
         revenue: parseFloat(formData.revenue) || 0,
       })
 
-      // Reset form
+      // Reset form only on success
       setFormData({
         jobNumber: '',
         clientName: '',
@@ -68,8 +70,10 @@ export default function NewJobModal({
 
       onJobCreated()
       onClose()
-    } catch (error) {
-      console.error('Error creating job:', error)
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to create job'
+      setError(errorMessage)
+      console.error('Error creating job:', err)
     } finally {
       setIsLoading(false)
     }
@@ -81,6 +85,12 @@ export default function NewJobModal({
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg shadow-lg p-8 w-96">
         <h2 className="text-2xl font-bold text-black mb-6">New Job</h2>
+
+        {error && (
+          <div className="mb-4 p-2 bg-red-100 border border-red-400 text-red-700 text-sm rounded">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Job Number */}
