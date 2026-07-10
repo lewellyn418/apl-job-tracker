@@ -66,6 +66,7 @@ export const jobs = pgTable('jobs', {
   status: varchar('status', { length: 50 }).notNull().default('In Progress'),
   priority: varchar('priority', { length: 50 }).notNull().default('Medium'),
   revenue: decimal('revenue', { precision: 10, scale: 2 }).notNull().default('0'),
+  notes: text('notes'),
   maintenanceDate: timestamp('maintenance_date'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),

@@ -142,6 +142,17 @@ export async function updateJobStatus(
   revalidatePath('/')
 }
 
+export async function updateJobNotes(id: number, notes: string) {
+  await db
+    .update(jobs)
+    .set({
+      notes: notes || null,
+      updatedAt: new Date(),
+    })
+    .where(eq(jobs.id, id))
+  revalidatePath('/')
+}
+
 export async function getJobStats() {
   const allJobs = await db.select().from(jobs)
 
