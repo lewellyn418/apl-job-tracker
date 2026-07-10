@@ -1,18 +1,15 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { Download } from 'lucide-react'
 
 export default function Header({
   onToggleStats,
   showStats,
   onNewJob,
-  onExportPDF,
 }: {
   onToggleStats: () => void
   showStats: boolean
   onNewJob: () => void
-  onExportPDF: () => void
 }) {
   return (
     <header className="bg-blue-600 px-4 md:px-8 py-3 md:py-4 shadow-md">
@@ -36,15 +33,6 @@ export default function Header({
             size="sm"
           >
             {showStats ? '📊' : '📊'}
-          </Button>
-          <Button 
-            onClick={onExportPDF}
-            className="bg-orange-500 hover:bg-orange-600 text-white text-xs md:text-sm py-1 md:py-2 px-2 md:px-3" 
-            size="sm"
-          >
-            <Download className="h-3 md:h-4 w-3 md:w-4 md:mr-1" />
-            <span className="hidden md:inline">Export All</span>
-            <span className="md:hidden">Export</span>
           </Button>
         </div>
       </div>
