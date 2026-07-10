@@ -34,11 +34,23 @@ export default function EditJobModal({
     status: 'In Progress',
     priority: 'Medium',
     revenue: '',
+    startDate: '',
+    finishDate: '',
+    notes: '',
   })
 
   // Update form data when job prop changes
   useEffect(() => {
     if (job && isOpen) {
+      const formatDate = (date: any) => {
+        if (!date) return ''
+        const d = new Date(date)
+        const year = d.getUTCFullYear()
+        const month = String(d.getUTCMonth() + 1).padStart(2, '0')
+        const day = String(d.getUTCDate()).padStart(2, '0')
+        return `${year}-${month}-${day}`
+      }
+      
       setFormData({
         jobNumber: job.jobNumber || '',
         clientName: job.clientName || '',
@@ -49,6 +61,9 @@ export default function EditJobModal({
         status: job.status || 'In Progress',
         priority: job.priority || 'Medium',
         revenue: job.revenue || '',
+        startDate: formatDate(job.startDate),
+        finishDate: formatDate(job.finishDate),
+        notes: job.notes || '',
       })
     }
   }, [job, isOpen])
@@ -72,6 +87,9 @@ export default function EditJobModal({
         status: formData.status,
         priority: formData.priority,
         revenue: parseFloat(formData.revenue) || 0,
+        startDate: formData.startDate,
+        finishDate: formData.finishDate,
+        notes: formData.notes,
       })
 
       onJobUpdated?.()
@@ -241,6 +259,60 @@ export default function EditJobModal({
                   setFormData({ ...formData, revenue: e.target.value })
                 }
                 className="text-black placeholder-gray-400"
+              />
+            </div>
+          </div>
+
+          {/* Job Details Section */}
+          <div className="border-t pt-4 mt-4">
+            <h3 className="text-lg font-semibold text-black mb-4">Job Details</h3>
+            
+            {/* Start Date and Finish Date - Two columns */}
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              {/* Start Date */}
+              <div>
+                <label className="block text-sm font-medium text-black mb-1 flex items-center gap-2">
+                  <span>📅</span> Start Date
+                </label>
+                <Input
+                  type="date"
+                  value={formData.startDate}
+                  onChange={(e) =>
+                    setFormData({ ...formData, startDate: e.target.value })
+                  }
+                  className="text-black"
+                />
+              </div>
+
+              {/* Finish Date */}
+              <div>
+                <label className="block text-sm font-medium text-black mb-1 flex items-center gap-2">
+                  <span>📅</span> Finish Date
+                </label>
+                <Input
+                  type="date"
+                  value={formData.finishDate}
+                  onChange={(e) =>
+                    setFormData({ ...formData, finishDate: e.target.value })
+                  }
+                  className="text-black"
+                />
+              </div>
+            </div>
+
+            {/* Notes */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Notes
+              </label>
+              <textarea
+                placeholder="Add any additional notes about this job..."
+                value={formData.notes}
+                onChange={(e) =>
+                  setFormData({ ...formData, notes: e.target.value })
+                }
+                rows={3}
+                className="w-full px-3 py-2 text-black placeholder-gray-400 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>

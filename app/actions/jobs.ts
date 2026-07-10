@@ -59,6 +59,9 @@ export async function createJob(data: {
   revenue?: number
   fenceType?: string
   linerFeet?: number | null
+  startDate?: Date | null
+  finishDate?: Date | null
+  notes?: string
 }) {
   const result = await db
     .insert(jobs)
@@ -74,6 +77,9 @@ export async function createJob(data: {
       revenue: data.revenue ? data.revenue.toString() : '0',
       fenceType: data.fenceType || null,
       linerFeet: data.linerFeet ? data.linerFeet.toString() : null,
+      startDate: data.startDate || null,
+      finishDate: data.finishDate || null,
+      notes: data.notes || null,
     })
     .returning()
 
@@ -93,15 +99,31 @@ export async function updateJob(
     status: string
     priority: string
     revenue: number
+    startDate: string | Date
+    finishDate: string | Date
+    notes: string
   }>
 ) {
+  const updateData: any = {
+    ...data,
+    updatedAt: new Date(),
+  }
+
+  if (data.revenue !== undefined) {
+    updateData.revenue = data.revenue.toString()
+  }
+
+  if (data.startDate) {
+    updateData.startDate = typeof data.startDate === 'string' ? new Date(data.startDate) : data.startDate
+  }
+
+  if (data.finishDate) {
+    updateData.finishDate = typeof data.finishDate === 'string' ? new Date(data.finishDate) : data.finishDate
+  }
+
   const result = await db
     .update(jobs)
-    .set({
-      ...data,
-      revenue: data.revenue ? data.revenue.toString() : undefined,
-      updatedAt: new Date(),
-    })
+    .set(updateData)
     .where(eq(jobs.id, id))
     .returning()
 

@@ -35,6 +35,9 @@ export default function NewJobModal({
     revenue: '',
     fenceType: '',
     linerFeet: '',
+    startDate: '',
+    finishDate: '',
+    notes: '',
   })
   const [isLoading, setIsLoading] = useState(false)
 
@@ -55,6 +58,9 @@ export default function NewJobModal({
         revenue: parseFloat(formData.revenue) || 0,
         fenceType: formData.fenceType,
         linerFeet: formData.linerFeet ? parseFloat(formData.linerFeet) : null,
+        startDate: formData.startDate ? new Date(formData.startDate) : null,
+        finishDate: formData.finishDate ? new Date(formData.finishDate) : null,
+        notes: formData.notes,
       })
 
       // Reset form
@@ -70,6 +76,9 @@ export default function NewJobModal({
         revenue: '',
         fenceType: '',
         linerFeet: '',
+        startDate: '',
+        finishDate: '',
+        notes: '',
       })
 
       onJobCreated()
@@ -250,6 +259,60 @@ export default function NewJobModal({
               step="0.01"
               className="text-black placeholder-gray-400"
             />
+          </div>
+
+          {/* Job Details Section */}
+          <div className="border-t pt-4 mt-4 col-span-full">
+            <h3 className="text-lg font-semibold text-black mb-4">Job Details</h3>
+            
+            {/* Start Date and Finish Date - Two columns */}
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              {/* Start Date */}
+              <div>
+                <label className="block text-sm font-medium text-black mb-1 flex items-center gap-2">
+                  <span>📅</span> Start Date
+                </label>
+                <Input
+                  type="date"
+                  value={formData.startDate}
+                  onChange={(e) =>
+                    setFormData({ ...formData, startDate: e.target.value })
+                  }
+                  className="text-black"
+                />
+              </div>
+
+              {/* Finish Date */}
+              <div>
+                <label className="block text-sm font-medium text-black mb-1 flex items-center gap-2">
+                  <span>📅</span> Finish Date
+                </label>
+                <Input
+                  type="date"
+                  value={formData.finishDate}
+                  onChange={(e) =>
+                    setFormData({ ...formData, finishDate: e.target.value })
+                  }
+                  className="text-black"
+                />
+              </div>
+            </div>
+
+            {/* Notes */}
+            <div>
+              <label className="block text-sm font-medium text-black mb-1">
+                Notes
+              </label>
+              <textarea
+                placeholder="Add any additional notes about this job..."
+                value={formData.notes}
+                onChange={(e) =>
+                  setFormData({ ...formData, notes: e.target.value })
+                }
+                rows={3}
+                className="w-full px-3 py-2 text-black placeholder-gray-400 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
           </div>
 
           {/* Fence Specifications Section */}
