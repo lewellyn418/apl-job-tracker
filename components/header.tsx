@@ -18,7 +18,7 @@ export default function Header({
         <div className="flex flex-wrap gap-2 md:gap-4">
           <Button
             onClick={onNewJob}
-            className="bg-white text-black hover:bg-gray-100 text-sm md:text-lg py-2 md:py-4 px-4 md:px-6"
+            className="bg-white text-black hover:bg-gray-100 text-xs md:text-sm py-1 md:py-2 px-2 md:px-3"
             size="sm"
           >
             + Job
@@ -29,7 +29,7 @@ export default function Header({
               showStats
                 ? 'bg-green-500 hover:bg-green-600'
                 : 'bg-gray-400 hover:bg-gray-500'
-            } text-white text-sm md:text-lg py-2 md:py-4 px-4 md:px-6`}
+            } text-white text-xs md:text-sm py-1 md:py-2 px-2 md:px-3`}
             size="sm"
           >
             {showStats ? '📊' : '📊'}
