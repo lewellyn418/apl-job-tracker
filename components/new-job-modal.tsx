@@ -33,7 +33,6 @@ export default function NewJobModal({
     status: 'In Progress',
     priority: 'Medium',
     revenue: '',
-    notes: '',
   })
   const [isLoading, setIsLoading] = useState(false)
 
@@ -52,7 +51,6 @@ export default function NewJobModal({
         status: formData.status,
         priority: formData.priority,
         revenue: parseFloat(formData.revenue) || 0,
-        notes: formData.notes,
       })
 
       // Reset form
@@ -66,7 +64,6 @@ export default function NewJobModal({
         status: 'In Progress',
         priority: 'Medium',
         revenue: '',
-        notes: '',
       })
 
       onJobCreated()
@@ -246,21 +243,6 @@ export default function NewJobModal({
               }
               step="0.01"
               className="text-black placeholder-gray-400"
-            />
-          </div>
-
-          {/* Notes */}
-          <div>
-            <label className="block text-sm font-medium text-black mb-1">
-              Notes
-            </label>
-            <textarea
-              placeholder="Add any notes for this job"
-              value={formData.notes}
-              onChange={(e) =>
-                setFormData({ ...formData, notes: e.target.value })
-              }
-              className="text-black placeholder-gray-400 w-full h-20 border border-gray-300 rounded p-2 text-sm"
             />
           </div>
 
